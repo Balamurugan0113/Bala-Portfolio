@@ -11,39 +11,44 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 const THEME_STORAGE_KEY = 'bala-portfolio-theme';
+const THEME_COLORS: Record<Theme, string> = {
+  dark: '#050d11',
+  light: '#f3ece2',
+};
 
-export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>(() => {
-    if (typeof window !== 'undefined') {
+function readInitialTheme(): Theme {
+  if (typeof window !== 'undefined') {
+    try {
       const saved = localStorage.getItem(THEME_STORAGE_KEY);
       if (saved === 'light' || saved === 'dark') {
         return saved;
       }
+    } catch {
+      return 'dark';
     }
-    return 'dark'; // Default theme
-  });
+  }
+  return 'dark';
+}
+
+export function ThemeProvider({ children }: { children: React.ReactNode }) {
+  const [theme, setThemeState] = useState<Theme>(readInitialTheme);
 
   useEffect(() => {
     const root = document.documentElement;
-    const body = document.body;
+    root.classList.toggle('light', theme === 'light');
+    root.classList.toggle('dark', theme === 'dark');
+    root.setAttribute('data-theme', theme);
 
-    if (theme === 'light') {
-      root.classList.add('light');
-      root.classList.remove('dark');
-      root.setAttribute('data-theme', 'light');
-      body.classList.add('light');
-      body.classList.remove('dark');
-      body.setAttribute('data-theme', 'light');
-    } else {
-      root.classList.add('dark');
-      root.classList.remove('light');
-      root.setAttribute('data-theme', 'dark');
-      body.classList.add('dark');
-      body.classList.remove('light');
-      body.setAttribute('data-theme', 'dark');
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute('content', THEME_COLORS[theme]);
     }
 
-    localStorage.setItem(THEME_STORAGE_KEY, theme);
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Storage may be unavailable in restricted browsing modes.
+    }
   }, [theme]);
 
   const toggleTheme = () => {

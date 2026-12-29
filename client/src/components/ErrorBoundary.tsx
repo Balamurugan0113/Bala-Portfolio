@@ -1,30 +1,30 @@
 import { Component, type ReactNode } from 'react';
 
-interface Props { children: ReactNode; }
-interface State { hasError: boolean; error?: Error; }
+interface Props {
+  children: ReactNode;
+}
+
+interface State {
+  hasError: boolean;
+}
 
 export default class ErrorBoundary extends Component<Props, State> {
   state: State = { hasError: false };
 
-  static getDerivedStateFromError(error: Error): State {
-    return { hasError: true, error };
+  static getDerivedStateFromError(): State {
+    return { hasError: true };
   }
 
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen flex items-center justify-center bg-[#050816] px-4">
-          <div className="text-center max-w-md">
-            <div className="w-16 h-16 mx-auto mb-6 rounded-2xl bg-[#EF4444]/10 border border-[#EF4444]/20 flex items-center justify-center">
-              <span className="text-2xl">!</span>
-            </div>
-            <h1 className="text-2xl font-bold text-white mb-2">Unexpected Error</h1>
-            <p className="text-[#94A3B8] mb-6">Something went wrong. Please refresh the page.</p>
-            <button
-              onClick={() => window.location.reload()}
-              className="px-6 py-3 bg-primary text-white rounded-xl font-semibold hover:bg-primary/80 transition-colors"
-            >
-              Refresh Page
+        <div className="fallback-page">
+          <div className="fallback-card">
+            <div className="fallback-code" aria-hidden="true">!</div>
+            <h1>Unexpected error</h1>
+            <p>Something went wrong. Please refresh the page.</p>
+            <button type="button" className="btn main" onClick={() => window.location.reload()}>
+              Refresh page
             </button>
           </div>
         </div>

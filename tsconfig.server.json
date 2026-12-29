@@ -7,5 +7,6 @@
     "allowImportingTsExtensions": false,
     "outDir": "./dist"
   },
-  "include": ["server", "shared"]
+  "include": ["server", "shared", "api/_lib"],
+  "exclude": ["shared/projectFiles.ts"]
 }

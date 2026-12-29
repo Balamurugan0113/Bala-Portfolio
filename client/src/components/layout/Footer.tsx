@@ -1,56 +1,33 @@
-import { Github, Linkedin, Youtube, Instagram } from 'lucide-react';
-import { soundFx } from '@/lib/sound';
+import type { ReactNode } from 'react';
+import { Github, Instagram, Linkedin } from 'lucide-react';
+import { PERSONAL_INFO, SOCIAL_LINKS } from '@shared/const';
 
-const SOCIALS = [
-  { icon: Instagram, href: 'https://www.instagram.com/balaa.xx?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw%3D%3D', label: 'Instagram' },
-  { icon: Youtube, href: 'https://www.youtube.com/@Balsplayzz2005', label: 'YouTube' },
-  { icon: Linkedin, href: 'https://www.linkedin.com/in/balamurugan-c-5507b82a3', label: 'LinkedIn' },
-  { icon: Github, href: 'https://github.com/Balamurugan0113', label: 'GitHub' },
-];
+const DISCORD_PATH =
+  'M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z';
+
+const logos: Record<string, ReactNode> = {
+  linkedin: <Linkedin size={21} aria-hidden="true" />,
+  discord: (
+    <svg width={22} height={22} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d={DISCORD_PATH} />
+    </svg>
+  ),
+  instagram: <Instagram size={21} aria-hidden="true" />,
+  github: <Github size={21} aria-hidden="true" />,
+};
 
 export default function Footer() {
   return (
-    <footer 
-      className="relative z-20 py-4 sm:py-5 overflow-hidden bg-gradient-to-t from-[#050508] via-[#050508]/95 to-transparent dark:from-[#050508] dark:via-[#050508]/95 light:from-slate-100 light:via-slate-50/90" 
-      role="contentinfo"
-    >
-      {/* Top Glowing Gradient Divider Line */}
-      <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-[#F59E0B]/35 to-transparent" />
-      
-      {/* Ambient Theme Color Radial Glow */}
-      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_60%_100%_at_50%_100%,rgba(245,158,11,0.08),transparent_75%)]" />
-
-      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-        {/* Compact Footer Text with Amber Gradient Accent */}
-        <p className="text-[11px] sm:text-xs tracking-wider text-muted-foreground text-center sm:text-left font-mono">
-          &copy; {new Date().getFullYear()}{' '}
-          <span className="font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#F59E0B] to-[#F97316]">
-            BALAMURUGAN C
-          </span>{' '}
-          • B.TECH AI &amp; DS
-        </p>
-
-        {/* Compact Social Icons */}
-        <div className="flex items-center gap-2">
-          {SOCIALS.map(({ icon: Icon, href, label }) => (
-            <a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => soundFx.playClick()}
-              aria-label={label}
-              className="group relative w-8 h-8 flex items-center justify-center rounded-lg 
-                bg-[#F59E0B]/10 hover:bg-[#F59E0B] 
-                border border-[#F59E0B]/25 hover:border-[#F59E0B]
-                text-[#F59E0B] hover:text-[#050508] 
-                shadow-[0_0_8px_rgba(245,158,11,0.1)] hover:shadow-[0_0_16px_rgba(245,158,11,0.4)]
-                hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer"
-            >
-              <Icon size={14} className="transition-transform duration-200 group-hover:scale-110" />
+    <footer>
+      <div className="wrap">
+        <div className="logos">
+          {SOCIAL_LINKS.map(({ name, url, icon }) => (
+            <a key={name} href={url} target="_blank" rel="noopener noreferrer" aria-label={name}>
+              {logos[icon]}
             </a>
           ))}
         </div>
+        <p>&copy; {new Date().getFullYear()} {PERSONAL_INFO.name}. All rights reserved.</p>
       </div>
     </footer>
   );

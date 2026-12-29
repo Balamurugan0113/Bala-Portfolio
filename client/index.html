@@ -4,24 +4,34 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#050816" />
-    <title>Balamurugan C | AI & Security Engineer</title>
+    <meta name="theme-color" content="#050d11" />
+    <title>Balamurugan C | AI &amp; Security Engineer</title>
     <meta name="description" content="Portfolio of Balamurugan C — AI Engineer, Security Researcher, and Full-Stack Architect. Building intelligent systems that are secure by design." />
     <meta name="keywords" content="Balamurugan, Balamurugan C, AI Engineer, Security Researcher, Machine Learning, Cybersecurity, Full-Stack Developer, Portfolio, CBALAMURUGAN1" />
     <meta name="author" content="Balamurugan C" />
-    <meta property="og:title" content="Balamurugan C | AI & Security Engineer" />
+    <meta property="og:title" content="Balamurugan C | AI &amp; Security Engineer" />
     <meta property="og:description" content="Building intelligent systems that are secure by design." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://bala-portfolio-sigma.vercel.app" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Balamurugan C | AI & Security Engineer" />
+    <meta name="twitter:title" content="Balamurugan C | AI &amp; Security Engineer" />
     <meta name="twitter:description" content="Building intelligent systems that are secure by design." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Outfit:wght@800;900&family=Syne:wght@700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="preload" as="image" href="/me.webp" type="image/webp" fetchpriority="high" />
     <link rel="canonical" href="https://bala-portfolio-sigma.vercel.app" />
+    <script>
+      try {
+        if (localStorage.getItem('bala-portfolio-theme') === 'light') {
+          document.documentElement.classList.add('light');
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', '#f3ece2');
+        }
+      } catch (e) {}
+    </script>
   </head>
-  <body class="bg-[#050816] text-white antialiased">
+  <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
